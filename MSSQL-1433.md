@@ -153,3 +153,9 @@ Execute commands on linked server
 EXECUTE('select @@servername, @@version, system_user, is_srvrolemember(''sysadmin'')') AT [10.0.0.12\SQLEXPRESS]
 go
 ```
+### MSSQL run python scripts
+```
+EXECUTE sp_execute_external_script @language = N'Python', @script = N'import sys print(sys.version)'
+EXEC sp_configure 'external scripts enabled', 1;
+RECONFIGURE
+```
