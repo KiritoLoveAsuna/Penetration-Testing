@@ -1,8 +1,8 @@
-# Interact with mssql on windows 
+### Interact with mssql on windows 
 ```
 sqlcmd -S 10.129.20.13 -U username -P Password123
 ```
-# GUI Application with mssql on windows 
+### GUI Application with mssql on windows 
 SQL Server Management Studio or SSMS
 ### MSSQL Default Database
 ```
@@ -133,4 +133,23 @@ GO
 ```
 SELECT * FROM OPENROWSET(BULK N'C:/Windows/System32/drivers/etc/hosts', SINGLE_CLOB) AS Contents
 GO
+```
+### Linked servers
+>MSSQL has a configuration option called linked servers. Linked servers are typically configured to enable the database engine to execute a Transact-SQL statement that includes tables in another instance of SQL Server, or another database product such as Oracle.  
+
+Identify linked server
+```
+SELECT srvname, isremote FROM sysservers
+GO
+
+srvname                             isremote
+----------------------------------- --------
+DESKTOP-MFERMN4\SQLEXPRESS          1
+10.0.0.12\SQLEXPRESS                0
+1 means is a remote server, and 0 is a linked server
+```
+Execute commands on linked server
+```
+EXECUTE('select @@servername, @@version, system_user, is_srvrolemember(''sysadmin'')') AT [10.0.0.12\SQLEXPRESS]
+go
 ```
