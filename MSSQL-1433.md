@@ -18,6 +18,8 @@ resource
 select @@version;
 # Get user
 select user_name();
+# Verify if our current user has the sysadmin role
+SELECT IS_SRVROLEMEMBER('sysadmin')
 
 #show database 
 SELECT name FROM master..sysdatabases;
