@@ -17,7 +17,7 @@ resource
 # Get version
 select @@version;
 # Get user
-select user_name();
+SELECT SYSTEM_USER
 # Verify if our current user has the sysadmin role
 SELECT IS_SRVROLEMEMBER('sysadmin')
 
