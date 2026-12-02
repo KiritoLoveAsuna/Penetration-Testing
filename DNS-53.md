@@ -1,5 +1,8 @@
 # Automatic enum
+```
 dnsenum --dnsserver 10.129.42.195 --enum -p 0 -s 0 -o subdomains.txt -f /usr/share/seclists/Discovery/DNS/namelist.txt domain
+fierce --domain zonetransfer.me
+```
 # How DNS Works
 Once it retrieves the request from us, the recursive resolver starts making queries. It holds a list of root name servers3 (as of 2022, there are 13 of them scattered around the world4). Its first task is to send a DNS query to one of these root name servers. Because example.com has the ".com" suffix, the root name server will respond with the address of a DNS name server that's responsible for the .com top-level domain (TLD).5 This is known as the TLD name server.
 
@@ -10,6 +13,7 @@ The recursive resolver then asks the example.com authoritative name server for t
 ```
 for ip in $(cat list.txt); do host $ip.megacorpone.com; done
 for sub in $(cat /opt/useful/seclists/Discovery/DNS/subdomains-top1million-110000.txt);do dig $sub.inlanefreight.htb @10.129.14.128 | grep -v ';\|SOA' | sed -r '/^\s*$/d' | grep $sub | tee -a subdomains.txt;done
+subfinder -d inlanefreight.com  
 ```
 
 ### Reverse Look up 
