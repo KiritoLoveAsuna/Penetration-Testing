@@ -104,3 +104,6 @@ mechanism:
 |CVE-2026-3187|2026 年 4 月新披露的 0day（CVE-2026-3187）：Exim 邮件服务器在解析 SPF 记录中的 exists: 机制时存在整数溢出漏洞，攻击者可以构造特殊 SPF 记录使验证结果恒为 Pass。该漏洞目前已有在野利用，官方已发布补丁|
 |利用被入侵的合法域名代发|攻击者入侵一个 SPF 配置正确的域名，利用其邮件服务器发送钓鱼邮件|
 |DNS 劫持 / DNS 缓存投毒|篡改目标域名的 SPF DNS 记录（需要控制 DNS 服务器）|
+
+### Local DNS Spoofing
+Ettercap or Bettercap
