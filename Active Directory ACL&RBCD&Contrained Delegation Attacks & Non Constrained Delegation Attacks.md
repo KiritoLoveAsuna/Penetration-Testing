@@ -35,7 +35,6 @@ bloodyad --host ip -d domain -u username -p pwd set password victim 'NewPassw0rd
 
 **WriteOwner** - DACL chain, add Generic All.
 
-**AddKeyCredentialLink** - Shadow Credential Attack.
 
 ```powershell
 powershell -ep bypass
