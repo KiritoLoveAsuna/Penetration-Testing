@@ -183,7 +183,7 @@ rbcd.py -action remove
 ![image](https://github.com/user-attachments/assets/dbf59a75-11c3-4517-b0e7-60f5894aba5b)
 ### Shadow Credential Attack
 Prerequsites:  
-1. have write permission on msDS-KeyCredentialLink property over targeted account
+1. GenericWrite or AddKeyCredentialLink permission over target
 2. DC meedts Windows Server 2016+  
 3. ADCS existed
 ```
