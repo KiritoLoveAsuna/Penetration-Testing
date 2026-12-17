@@ -31,6 +31,8 @@ Get-DomainObjectAcl -ResolveGUIDs -Identity "GPO Management" | ? {$_.SecurityIde
 
 **WriteOwner** - DACL chain, add Generic All.
 
+**AddKeyCredentialLink** - Shadow Credential Attack.
+
 ```powershell
 powershell -ep bypass
 Import-module .\PowerView.ps1
