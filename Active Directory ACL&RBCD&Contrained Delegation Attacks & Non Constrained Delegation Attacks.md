@@ -3,6 +3,8 @@ https://bloodhound.specterops.io/resources/edges/overview
 It's worth familiarizing yourself with all of the BloodHound edges and as many Active Directory Extended Rights as possible as you never know when you may encounter a less common one during an assessment.  
 # Delegation Attacks
 >The essence of delegation abuse: The delegation mechanism allows “an account to access another service on behalf of any user.” If you control this “trusted for delegation” account, you can use it to impersonate a domain administrator and access the target. This is equivalent to holding a power of attorney that allows you to sign on behalf of anyone at will.
+# RBCD
+
 ### Enumeration ACL
 Powerview
 ```powershell
