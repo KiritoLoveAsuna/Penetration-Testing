@@ -160,7 +160,7 @@ Change resourcedc.resourced.local machin_ip_address in /etc/hosts
 
 impacket-psexec -k -no-pass resourcedc.resourced.local -dc-ip 192.168.x.x
 ```
-#### Shadow Credential Attack
+### Shadow Credential Attack
 Prerequsites:  
 1. have write permission on msDS-KeyCredentialLink property over targeted account
 2. DC meedts Windows Server 2016+  
