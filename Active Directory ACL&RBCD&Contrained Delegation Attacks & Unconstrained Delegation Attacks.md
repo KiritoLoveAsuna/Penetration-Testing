@@ -126,8 +126,17 @@ Get-DomainUser -Identity * | ? {$_.useraccountcontrol -like '*ENCRYPTED_TEXT_PWD
 ```
 ### Resource Based Constrained Delegation Attack (RBCD)
 >Only need a normal domain user plus GenericWrite/GenericAll/WriteDACL over machine object
+
+Check ms-DS-MachineAccountQuota
+```
+nxc ldap ip -u -p -M maq
+ldapsearch -x -H ldap://<DC_IP> \
+  -D 'user@corp.local' -W \
+  -b 'DC=corp,DC=local' -s base \
+  '(objectClass=*)' ms-DS-MachineAccountQuota
 ```
 Detection:
+```
 Get-DomainComputer | Get-ObjectAcl -ResolveGUIDs | Foreach-Object {$_ | Add-Member -NotePropertyName Identity -NotePropertyValue (ConvertFrom-SID $_.SecurityIdentifier.value) -Force; $_} | Where-Object { $_.ActiveDirectoryRights -like '*GenericWrite*' }
 Get-DomainComputer | Get-ObjectAcl -ResolveGUIDs | Foreach-Object {$_ | Add-Member -NotePropertyName Identity -NotePropertyValue (ConvertFrom-SID $_.SecurityIdentifier.value) -Force; $_} | Where-Object { $_.ActiveDirectoryRights -like '*GenericAll*' }
 
