@@ -5,11 +5,10 @@ It's worth familiarizing yourself with all of the BloodHound edges and as many A
 >The essence of delegation abuse: The delegation mechanism allows “an account to access another service on behalf of any user.” If you control this “trusted for delegation” account, you can use it to impersonate a domain administrator and access the target. This is equivalent to holding a power of attorney that allows you to sign on behalf of anyone at will.
 
 ### Enumeration ACL
-Powerview
+enumerated objects that the user wley has control over
 ```powershell
 Import-Module .\PowerView.ps1
 
-# enumerated objects that the user wley has control over
 $sid = Convert-NameToSid wley or Get-DomainUser -Identity adunn  |select samaccountname,objectsid,memberof,useraccountcontrol |fl
 
 Get-DomainObjectACL -ResolveGUIDs -Identity * | ? {$_.SecurityIdentifier -eq $sid}
