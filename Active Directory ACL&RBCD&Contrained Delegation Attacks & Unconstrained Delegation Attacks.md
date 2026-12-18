@@ -135,6 +135,14 @@ ldapsearch -x -H ldap://<DC_IP> \
   -b 'DC=corp,DC=local' -s base \
   '(objectClass=*)' ms-DS-MachineAccountQuota
 ```
+Check msDS-AllowedToActOnBehalfOfOtherIdentity
+```
+ldapsearch -x -H ldap://<DC_IP> \
+  -D 'user@corp.local' -W \
+  -b 'DC=corp,DC=local' -s sub \
+  '(msDS-AllowedToActOnBehalfOfOtherIdentity=*)' \
+  distinguishedName objectClass sAMAccountName msDS-AllowedToActOnBehalfOfOtherIdentity
+```
 Detection:
 ```
 Get-DomainComputer | Get-ObjectAcl -ResolveGUIDs | Foreach-Object {$_ | Add-Member -NotePropertyName Identity -NotePropertyValue (ConvertFrom-SID $_.SecurityIdentifier.value) -Force; $_} | Where-Object { $_.ActiveDirectoryRights -like '*GenericWrite*' }
