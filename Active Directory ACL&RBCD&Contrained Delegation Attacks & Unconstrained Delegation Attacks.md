@@ -8,7 +8,10 @@ It's worth familiarizing yourself with all of the BloodHound edges and as many A
 Powerview
 ```powershell
 Import-Module .\PowerView.ps1
+
+# enumerated objects that the user wley has control over
 $sid = Convert-NameToSid wley or Get-DomainUser -Identity adunn  |select samaccountname,objectsid,memberof,useraccountcontrol |fl
+
 Get-DomainObjectACL -ResolveGUIDs -Identity * | ? {$_.SecurityIdentifier -eq $sid}
 ```
 ACL permissions wley has over group "GPO Management"
