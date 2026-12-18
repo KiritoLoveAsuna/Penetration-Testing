@@ -4,6 +4,7 @@ It's worth familiarizing yourself with all of the BloodHound edges and as many A
 # Delegation Attacks
 >The essence of delegation abuse: The delegation mechanism allows “an account to access another service on behalf of any user.” If you control this “trusted for delegation” account, you can use it to impersonate a domain administrator and access the target. This is equivalent to holding a power of attorney that allows you to sign on behalf of anyone at will.
 
+# ACL Abuse
 ### Enumeration ACL
 enumerated objects that the user wley has control over
 ```powershell
@@ -126,7 +127,7 @@ Powerview.ps1 to check for Reversible Encryption Option
 ```
 Get-DomainUser -Identity * | ? {$_.useraccountcontrol -like '*ENCRYPTED_TEXT_PWD_ALLOWED*'} |select samaccountname,useraccountcontro
 ```
-### Resource Based Constrained Delegation Attack (RBCD)
+# Resource Based Constrained Delegation Attack (RBCD)
 >GenericAll, GenericWrite, WriteDacl, WriteOwner, Owns, WriteAccountRestrictions, or AddAllowedToAct from controlled user onto computer objects
 
 Check ms-DS-MachineAccountQuota
@@ -191,7 +192,7 @@ For clearing traces:
 rbcd.py -action remove 
 ```
 ![image](https://github.com/user-attachments/assets/dbf59a75-11c3-4517-b0e7-60f5894aba5b)
-### Shadow Credential Attack
+# Shadow Credential Attack
 Prerequsites:  
 1. GenericWrite or AddKeyCredentialLink permission over target
 2. DC meedts Windows Server 2016+  
