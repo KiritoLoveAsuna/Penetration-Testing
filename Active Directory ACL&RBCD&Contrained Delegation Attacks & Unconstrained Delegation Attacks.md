@@ -125,7 +125,7 @@ Powerview.ps1 to check for Reversible Encryption Option
 Get-DomainUser -Identity * | ? {$_.useraccountcontrol -like '*ENCRYPTED_TEXT_PWD_ALLOWED*'} |select samaccountname,useraccountcontro
 ```
 ### Resource Based Constrained Delegation Attack (RBCD)
->Only need a normal domain user plus GenericWrite/GenericAll/WriteDACL over machine object
+>GenericAll, GenericWrite, WriteDacl, WriteOwner, Owns, WriteAccountRestrictions, or AddAllowedToAct from controlled user onto computer objects
 
 Check ms-DS-MachineAccountQuota
 ```
