@@ -7,8 +7,8 @@ It's worth familiarizing yourself with all of the BloodHound edges and as many A
 >原理一句话：配置了非约束委派的机器（比如 WEB01），任何用户只要向它认证过，它的内存里就缓存了该用户的 TGT。如果你控制了这台机器，并且能诱骗一台高权机器（比如域控）向它认证，你就能抓到域控的 TGT。
 ```
 # ===== 第一步：找非约束委派机器 =====
+Powerview.ps1
 Get-DomainComputer -Unconstrained | select dnshostname, useraccountcontrol
-# 或 PowerView：
 Get-NetComputer -Unconstrained
 
 # ===== 第二步：在已控的非约束机器上启动票据监控（需要 SYSTEM）=====
