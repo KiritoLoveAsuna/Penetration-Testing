@@ -191,6 +191,7 @@ Get-DomainUser -Identity * | ? {$_.useraccountcontrol -like '*ENCRYPTED_TEXT_PWD
 ```
 # Resource Based Constrained Delegation Attack (RBCD)
 >GenericAll, GenericWrite, WriteDacl, WriteOwner, Owns, WriteAccountRestrictions, or AddAllowedToAct from controlled user onto computer objects
+>所有 RBCD 攻击的共同基石：你拥有对目标计算机对象 msDS-AllowedToActOnBehalfOfOtherIdentity 属性的写权限，GenericWrite、GenericAll、WriteDACL 或 WriteProperty
 
 Check ms-DS-MachineAccountQuota
 ```
