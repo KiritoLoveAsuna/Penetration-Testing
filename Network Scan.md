@@ -97,3 +97,8 @@ sudo nmap -sS -sV -Pn -p- --min-rate 1000 10.10.110.0/24
 
 ### Web扫描
 ./fscan -u http://192.168.1.1
+
+# autorecon
+```
+sudo autorecon ip
+```
