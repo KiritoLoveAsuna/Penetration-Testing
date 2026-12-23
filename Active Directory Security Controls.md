@@ -17,5 +17,4 @@ $ExecutionContext.SessionState.LanguageMode
 ### Bypass uploading powershell script
 ```
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
-C:\windows\system32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy bypass
 ```
